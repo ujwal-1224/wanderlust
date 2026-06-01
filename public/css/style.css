@@ -1,0 +1,131 @@
+/* Base */
+body {
+    font-family: "Plus Jakarta Sans", sans-serif !important;
+    background-color: #fff;
+    color: #222;
+}
+
+/* Navbar */
+.navbar-brand {
+    font-weight: 700;
+    color: #fe424d !important;
+    font-size: 1.3rem;
+}
+.fa-compass {
+    color: #fe424d;
+    font-size: 1.5rem;
+}
+.nav-link {
+    color: #222 !important;
+    font-size: 0.95rem;
+}
+.nav-link:hover {
+    color: #fe424d !important;
+}
+
+/* Footer */
+footer {
+    border-top: 1px solid #e0e0e0;
+    margin-top: 3rem;
+}
+.f-container {
+    background-color: #fff;
+    padding: 1.5rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+.f-socilas {
+    display: flex;
+    gap: 1rem;
+}
+.f-socilas i {
+    font-size: 1.3rem;
+    color: #555;
+    cursor: pointer;
+}
+.f-socilas i:hover { color: #fe424d; }
+.f-tools {
+    display: flex;
+    gap: 1.5rem;
+}
+.f-tools a {
+    text-decoration: none;
+    color: #555;
+    font-size: 0.9rem;
+}
+.f-tools a:hover { color: #fe424d; }
+
+/* Cards */
+.listing-card {
+    border: none !important;
+    transition: transform 0.2s;
+}
+.listing-card:hover {
+    transform: translateY(-3px);
+}
+.card-img-top {
+    border-radius: 0.75rem !important;
+    width: 100% !important;
+    object-fit: cover !important;
+}
+.card-body {
+    padding: 0.6rem 0 0 !important;
+}
+.card-text-title {
+    font-weight: 700 !important;
+    font-size: 1rem;
+}
+.card-link {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Buttons */
+.add-btn {
+    background-color: #fe424d !important;
+    border: none !important;
+    color: white !important;
+    border-radius: 8px;
+    padding: 8px 20px;
+}
+.add-btn:hover {
+    background-color: #e0333e !important;
+    color: white !important;
+}
+
+/* Show page */
+.show-img {
+    height: 45vh;
+    object-fit: cover;
+    border-radius: 0.75rem;
+}
+.image-ratio {
+    height: 150px;
+    width: 200px;
+    object-fit: cover;
+    border-radius: 0.5rem;
+}
+
+/* Map */
+#map {
+    height: 400px;
+    width: 100%;
+    border-radius: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Flash messages */
+.alert {
+    border-radius: 0.5rem;
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+    .show-img { height: 30vh; }
+    #map { height: 280px; }
+    .f-container { flex-direction: column; text-align: center; }
+    .f-tools { justify-content: center; }
+}

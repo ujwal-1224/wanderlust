@@ -1,0 +1,138 @@
+<% layout("/layouts/boilerplate") %>
+
+<style>
+  #filters {
+    margin: 1.5rem 0;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 0.5rem;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+    scrollbar-width: none;
+  }
+  #filters::-webkit-scrollbar { display: none; }
+
+  .filter {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: none;
+    background: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    opacity: 0.65;
+    cursor: pointer;
+    text-decoration: none;
+    color: #222;
+    white-space: nowrap;
+    transition: opacity 0.2s, border 0.2s;
+    font-size: 0.85rem;
+  }
+  .filter:hover, .filter.active {
+    opacity: 1;
+    border-bottom: 2px solid #222;
+    color: #222;
+  }
+  .filter i { font-size: 1.3rem; margin-bottom: 4px; }
+
+  .tax-toggle-wrap {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+    font-size: 0.85rem;
+  }
+  .tax-info { display: none; }
+</style>
+
+<div id="filters">
+  <a href="/listings" class="filter">
+    <i class="fa-solid fa-globe"></i>
+    <span>All</span>
+  </a>
+  <a href="/category/Beach" class="filter">
+    <i class="fa-solid fa-umbrella-beach"></i>
+    <span>Beach</span>
+  </a>
+  <a href="/category/Mountain" class="filter">
+    <i class="fa-solid fa-mountain"></i>
+    <span>Mountain</span>
+  </a>
+  <a href="/category/City" class="filter">
+    <i class="fa-solid fa-city"></i>
+    <span>City</span>
+  </a>
+  <a href="/category/Farm" class="filter">
+    <i class="fa-solid fa-cow"></i>
+    <span>Farm</span>
+  </a>
+  <a href="/category/Camping" class="filter">
+    <i class="fa-solid fa-campground"></i>
+    <span>Camping</span>
+  </a>
+  <a href="/category/Arctic" class="filter">
+    <i class="fa-solid fa-snowflake"></i>
+    <span>Arctic</span>
+  </a>
+  <a href="/category/Lake" class="filter">
+    <i class="fa-solid fa-water"></i>
+    <span>Lake</span>
+  </a>
+  <a href="/category/Trending" class="filter">
+    <i class="fa-solid fa-fire"></i>
+    <span>Trending</span>
+  </a>
+  <a href="/category/OMG" class="filter">
+    <i class="fa-solid fa-satellite"></i>
+    <span>OMG!</span>
+  </a>
+  <a href="/category/Bed%26Breakfast" class="filter">
+    <i class="fa-solid fa-mug-hot"></i>
+    <span>Bed&amp;Breakfast</span>
+  </a>
+
+  <div class="tax-toggle-wrap">
+    <div class="form-check form-switch mb-0">
+      <input class="form-check-input" type="checkbox" role="switch" id="taxSwitch">
+      <label class="form-check-label" for="taxSwitch">Show total with taxes</label>
+    </div>
+  </div>
+</div>
+
+<% if (allListing.length === 0) { %>
+  <div class="text-center mt-5">
+    <p class="text-muted fs-5">No listings found.</p>
+    <a href="/listings/new" class="btn add-btn mt-2">Create a listing</a>
+  </div>
+<% } else { %>
+  <div class="row row-cols-xl-4 row-cols-lg-3 row-cols-md-2 row-cols-sm-1 g-4">
+    <% for (let listing of allListing) { %>
+      <div class="col">
+        <a href="/listings/<%= listing._id %>" class="card-link">
+          <div class="card listing-card h-100">
+            <img class="card-img-top" src="<%= listing.image.url %>" alt="<%= listing.title %>" style="height: 200px; object-fit: cover;">
+            <div class="card-body">
+              <p class="card-text-title mb-1"><%= listing.title %></p>
+              <p class="card-text text-muted mb-0"><%= listing.location %>, <%= listing.country %></p>
+              <p class="card-text mt-1">
+                <strong>&#8377;<%= listing.price.toLocaleString("en-IN") %></strong>/night
+                <span class="tax-info text-muted"> &nbsp;+18% GST</span>
+              </p>
+            </div>
+          </div>
+        </a>
+      </div>
+    <% } %>
+  </div>
+<% } %>
+
+<script>
+  const taxSwitch = document.getElementById("taxSwitch");
+  taxSwitch.addEventListener("change", () => {
+    document.querySelectorAll(".tax-info").forEach(el => {
+      el.style.display = taxSwitch.checked ? "inline" : "none";
+    });
+  });
+</script>
